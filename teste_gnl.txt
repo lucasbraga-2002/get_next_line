@@ -1,0 +1,6 @@
+Hello World!
+42 Porto
+
+Get Next Line
+This is a longer line to test multiple reads.
+Last line without newline
