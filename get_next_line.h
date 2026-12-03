@@ -6,7 +6,7 @@
 /*   By: lbraga-m <lbraga-m@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:48:55 by lbraga-m          #+#    #+#             */
-/*   Updated: 2026/12/02 21:38:58 by lbraga-m         ###   ########.fr       */
+/*   Updated: 2026/12/03 16:54:28 by lbraga-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define 	GET_NEXT_LINE_H
 
 # ifndef	BUFFER_SIZE
-#  define	BUFFER_SIZE 100
+#  define	BUFFER_SIZE 4
 # endif //BUFFER_SIZE
 
 # ifndef	SEPARATOR
@@ -29,7 +29,8 @@
 char	*get_next_line(int fd);
 size_t	ft_strlen(const char *s);
 size_t	ft_strlen_sep(const char *s);
-int		ft_strchr(const char *s);
+int		has_newline(const char *s);
 char	*ft_strjoin(char *s1, const char *s2);
+char	*ft_substr(char	*str, size_t start, size_t	n);
 
 #endif
