@@ -6,7 +6,7 @@
 /*   By: lbraga-m <lbraga-m@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:48:17 by lbraga-m          #+#    #+#             */
-/*   Updated: 2026/12/03 21:52:37 by lbraga-m         ###   ########.fr       */
+/*   Updated: 2026/12/04 19:36:26 by lbraga-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 size_t	ft_strlen(const char *s)
 {
 	size_t	i;
+
 
 	i = 0;
 	while (s && s[i])
@@ -50,14 +51,12 @@ int	has_newline(const char *s)
 	return (0);
 }
 
-char	*ft_strjoin(char *s1, const char *s2)
+char	*ft_strjoin(const char *s1, const char *s2)
 {
 	char	*join;
 	size_t	i;
 	size_t	j;
 
-	if (s1 == NULL)
-		s1 = ft_substr("", 0, 0);
 	join = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (!join)
 		return (NULL);
@@ -74,7 +73,6 @@ char	*ft_strjoin(char *s1, const char *s2)
 		j++;
 	}
 	join[i + j] = '\0';
-	free (s1);
 	return (join);
 }
 
@@ -84,9 +82,13 @@ char	*ft_substr(char	*str, size_t start, size_t	n)
 	size_t	s_len;
 	size_t	i;
 
+	if (!str)
+		return (NULL);
 	s_len = ft_strlen(str);
 	if (start >= s_len)
 		return (NULL);
+	if (n > s_len - start)
+		n = s_len - start;
 	new = malloc (n + 1);
 	if (new == NULL)
 		return (NULL);
