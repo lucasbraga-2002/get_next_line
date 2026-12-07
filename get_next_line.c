@@ -6,7 +6,7 @@
 /*   By: lbraga-m <lbraga-m@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 19:27:17 by lbraga-m          #+#    #+#             */
-/*   Updated: 2026/12/06 22:58:42 by lbraga-m         ###   ########.fr       */
+/*   Updated: 2026/12/07 22:03:54 by lbraga-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ char	*get_next_line(int fd)
 	char		*line;
 	ssize_t		bytes_read;
 
+	if (fd < 0 || BUFFER_SIZE < 1 || read(fd, NULL, 0) == -1)
+		return (free (stash), stash = NULL, NULL);
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (buffer == NULL) // verification
 		return (free (stash), stash = NULL, NULL);
@@ -43,17 +45,21 @@ char	*get_next_line(int fd)
 		return (free (stash), stash = NULL, NULL);
 	tmp = stash;
 	stash = ft_substr(stash, ft_strlen_sep(stash), ft_strlen(stash) - ft_strlen_sep(stash));
-	if (/*condicão*/)
+	if (stash == NULL && ft_strlen(tmp) - ft_strlen_sep(tmp) != 0)
 		return (free (line), free (tmp), NULL);
 	free (tmp);
 	return (line);
 }
-int main()
+int main(int argc, char **argv)
 {
 	char	*line;
 	int		fd;
 
-	fd = open("teste_gnl.txt", O_RDONLY);
+	if (argc != 2)
+		return (1);
+	fd = open(argv[1], O_RDONLY);
+	if (fd == -1)
+		return (1);
 	while (1) // laco sem condicão de parada, só sai no return
 	{
 		line = get_next_line(fd);
