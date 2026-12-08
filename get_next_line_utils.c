@@ -6,7 +6,7 @@
 /*   By: lbraga-m <lbraga-m@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:48:17 by lbraga-m          #+#    #+#             */
-/*   Updated: 2026/12/04 19:36:26 by lbraga-m         ###   ########.fr       */
+/*   Updated: 2026/12/08 19:25:40 by lbraga-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 size_t	ft_strlen(const char *s)
 {
 	size_t	i;
-
 
 	i = 0;
 	while (s && s[i])
