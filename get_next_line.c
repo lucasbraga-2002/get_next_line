@@ -6,7 +6,7 @@
 /*   By: lbraga-m <lbraga-m@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 19:27:17 by lbraga-m          #+#    #+#             */
-/*   Updated: 2026/12/08 19:22:05 by lbraga-m         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:40:27 by lbraga-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ char	*get_next_line(int fd)
 	fd = open(argv[1], O_RDONLY);
 	if (fd == -1)
 		return (1);
-	while (1) // laco sem condicão de parada, só sai no return
+	while (1) // laco sem condicão de parada, só sai no break.
 	{
 		line = get_next_line(fd);
 		if (line == NULL)
