@@ -6,7 +6,7 @@
 /*   By: lbraga-m <lbraga-m@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 19:27:17 by lbraga-m          #+#    #+#             */
-/*   Updated: 2026/12/08 20:40:27 by lbraga-m         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:59:10 by lbraga-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,24 +18,21 @@ static	char	*read_to_stash(int fd, char	*stash)
 	char	*tmp;
 	ssize_t	bytes_read;
 
-	if (has_newline(stash) == 1)
-		return (stash);
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (buffer == NULL)
 		return (free (stash), NULL);
-	while (has_newline(stash) == 0)
+	bytes_read = 1;
+	while (!has_newline(stash) && bytes_read > 0)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read == -1)
 			return (free (stash), free (buffer), NULL);
-		if (bytes_read == 0)
-			break ;
 		buffer[bytes_read] = '\0';
 		tmp = stash;
 		stash = ft_strjoin(stash, buffer);
 		free (tmp);
 		if (stash == NULL)
-			return (free (buffer), NULL);
+			return (free (buffer), NULL);// verificar passagem para gnl.
 	}
 	free (buffer);
 	return (stash);
@@ -81,6 +78,7 @@ char	*get_next_line(int fd)
 		line = get_next_line(fd);
 		if (line == NULL)
 			break ;
+			usleep(100000);
 		printf("%s", line);
 		free (line);
 	}
