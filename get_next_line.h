@@ -6,7 +6,7 @@
 /*   By: lbraga-m <lbraga-m@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:48:55 by lbraga-m          #+#    #+#             */
-/*   Updated: 2026/12/08 19:25:01 by lbraga-m         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:04:34 by lbraga-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,14 @@
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 4
-# endif //BUFFER_SIZE
+# endif
 
 # ifndef SEPARATOR
 #  define SEPARATOR '\n'
 # endif
 
-# include <fcntl.h>
 # include <unistd.h>
 # include <stdlib.h>
-# include <stdio.h>
 
 char	*get_next_line(int fd);
 size_t	ft_strlen(const char *s);
