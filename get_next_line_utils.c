@@ -6,7 +6,7 @@
 /*   By: lbraga-m <lbraga-m@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:48:17 by lbraga-m          #+#    #+#             */
-/*   Updated: 2026/12/08 19:25:40 by lbraga-m         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:34:47 by lbraga-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	has_newline(const char *s)
 	if (s == NULL)
 		return (0);
 	i = 0;
-	while (s && s[i])
+	while (s[i] != '\0')
 	{
 		if (s[i] == SEPARATOR)
 			return (1);
